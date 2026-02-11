@@ -38,6 +38,10 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "apps.accounts",
+    "apps.courses",
+    "apps.enrollments",
+    "apps.reviews",
 ]
 
 MIDDLEWARE = [
@@ -77,10 +81,10 @@ WSGI_APPLICATION = "Learning Management System.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "",
-        "USER": "",
-        "PASSWORD": "",
-        "HOST": "",
+        "NAME": "asalbackend",
+        "USER": "asal",
+        "PASSWORD": "Asal*67",
+        "HOST": "localhost",
         "PORT": "5432",
     }
 }
@@ -124,3 +128,4 @@ STATIC_URL = "static/"
 REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "apps.api.exceptions.custom_exception_handler",
 }
+AUTH_USER_MODEL = "accounts.User"
