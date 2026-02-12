@@ -3,7 +3,10 @@ from django.db import models
 
 
 class User(AbstractUser):
+    email = models.EmailField(unique=True)  # required + unique
+
     class Role(models.TextChoices):
+
         ADMIN = "admin", "Admin"
         INSTRUCTOR = "instructor", "Instructor"
         STUDENT = "student", "Student"
