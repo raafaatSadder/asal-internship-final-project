@@ -18,3 +18,4 @@ class CourseListCreateAPIView(generics.ListCreateAPIView):
 class CourseDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
+    lookup_field = "pk"
