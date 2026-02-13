@@ -28,7 +28,6 @@ class Enrollment(models.Model):
         return f"{self.student} → {self.course}"
 
 
-# seperate
 class LessonProgress(models.Model):
     student = models.ForeignKey(
         User,

@@ -126,6 +126,6 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 REST_FRAMEWORK = {
-    "EXCEPTION_HANDLER": "apps.api.exceptions.custom_exception_handler",
+    "EXCEPTION_HANDLER": "Learning Management System.exceptions.custom_exception_handler",
 }
 AUTH_USER_MODEL = "accounts.User"
