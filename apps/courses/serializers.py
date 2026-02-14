@@ -3,6 +3,9 @@ from .models import Course, Lesson
 
 
 class CourseSerializer(serializers.ModelSerializer):
+    lessons = serializers.SlugRelatedField(
+        many=True, read_only=True, slug_field="title"
+    )
     instructor = serializers.StringRelatedField(source="created_by")
     average_rating = serializers.FloatField(read_only=True)
 
@@ -28,6 +31,8 @@ class CourseCreateSerializer(serializers.ModelSerializer):
 
 
 class LessonCreateSerializer(serializers.ModelSerializer):
+    course = serializers.CharField(source="course.title", read_only=True)
+
     class Meta:
         model = Lesson
         fields = (
