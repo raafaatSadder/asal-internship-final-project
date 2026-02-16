@@ -20,7 +20,7 @@ urlpatterns = [
         name="course-lessons",
     ),
     path(
-        "<int:course_pk>/lessons/<int:pk>/",
+        "<int:course_pk>/lessons/<int:order>/",
         LessonDetailAPIView.as_view(),
         name="course-lessons",
     ),
