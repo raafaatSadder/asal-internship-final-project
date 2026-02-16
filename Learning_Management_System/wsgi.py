@@ -12,7 +12,7 @@ import os
 from django.core.wsgi import get_wsgi_application
 
 os.environ.setdefault(
-    "DJANGO_SETTINGS_MODULE", "Learning Management System.settings.base"
+    "DJANGO_SETTINGS_MODULE", "Learning_Management_System.settings.base"
 )
 
 application = get_wsgi_application()

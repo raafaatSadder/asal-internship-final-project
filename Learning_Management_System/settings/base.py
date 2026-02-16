@@ -52,10 +52,10 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "Learning Management System.middleware.ExampleMiddleware",
+    "Learning_Management_System.middleware.ExampleMiddleware",
 ]
 
-ROOT_URLCONF = "Learning Management System.urls"
+ROOT_URLCONF = "Learning_Management_System.urls"
 
 TEMPLATES = [
     {
@@ -72,7 +72,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "Learning Management System.wsgi.application"
+WSGI_APPLICATION = "Learning_Management_System.wsgi.application"
 
 
 # Database
@@ -126,6 +126,8 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 REST_FRAMEWORK = {
-    "EXCEPTION_HANDLER": "Learning Management System.exceptions.custom_exception_handler",
+    "EXCEPTION_HANDLER": "Learning_Management_System.exceptions.custom_exception_handler",
+    "DEFAULT_PAGINATION_CLASS": "Learning_Management_System.settings.pagination.DefaultPagination",
+    "PAGE_SIZE": 10,
 }
 AUTH_USER_MODEL = "accounts.User"
