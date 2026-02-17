@@ -9,6 +9,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.shortcuts import get_object_or_404
 from rest_framework import status, permissions
+from django.db.models import Avg
+from django_filters import rest_framework as filters
+from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework import generics
 from .permissions import (
     IsInstructorOrReadOnly,
@@ -19,6 +22,8 @@ from .permissions import (
 )
 from apps.enrollments.models import Enrollment, LessonProgress
 from django.utils import timezone
+from django_filters.rest_framework import DjangoFilterBackend
+from .filters import CourseFilter
 
 # from rest_framework.permissions import IsAdminUser
 
@@ -27,6 +32,10 @@ class CourseListCreateAPIView(generics.ListCreateAPIView):
     queryset = Course.objects.all()
     serializer_class = CourseCreateSerializer
     permission_classes = [IsInstructorOrReadOnly]
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
+    filterset_class = CourseFilter
+    search_fields = ["title", "description"]
+    ordering_fields = ["created_at", "title"]
 
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)

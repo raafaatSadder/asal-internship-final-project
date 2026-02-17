@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.courses",
     "apps.enrollments",
     "apps.reviews",
+    "django_filters",
 ]
 
 MIDDLEWARE = [
@@ -129,5 +130,10 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "Learning_Management_System.exceptions.custom_exception_handler",
     "DEFAULT_PAGINATION_CLASS": "Learning_Management_System.settings.pagination.DefaultPagination",
     "PAGE_SIZE": 10,
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
 }
 AUTH_USER_MODEL = "accounts.User"
